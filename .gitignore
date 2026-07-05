@@ -1,0 +1,23 @@
+## .NET
+bin/
+obj/
+[Bb]uild/
+artifacts/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+## Server runtime output (mirrors upstream run/ convention)
+run/
+*.log
+
+## emacs temp files
+.#*
+*#
+*~
+
+## generated abi files
+src/Runtime/Interop/**/*.g.cs
+Examples/NativeModuleExample/Generated/Interop/**/*.g.cs

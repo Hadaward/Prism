@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <NativeLib>Shared</NativeLib>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <PrismGeneratePluginAbi>true</PrismGeneratePluginAbi>
+    <PrismPluginAbiOutput>$(MSBuildProjectDirectory)\Generated\Interop\PrismPluginAbi.g.cs</PrismPluginAbiOutput>
+    <PrismPluginAbiScratchOutput>$(MSBuildProjectDirectory)\Generated\Interop\PrismRuntimeAbiScratch.g.cs</PrismPluginAbiScratchOutput>
+    <PrismSdkGeneratorPath>$(MSBuildProjectDirectory)\..\..\src\SDK.Generator\bin\$(Configuration)\net10.0\$(RuntimeIdentifier)\Prism.SDK.Generator.dll</PrismSdkGeneratorPath>
+    <PrismServerModsPath Condition="'$(PrismServerModsPath)' == ''">$(MSBuildProjectDirectory)\..\..\src\Server\bin\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\native\mods</PrismServerModsPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);$(PrismPluginAbiOutput);$(PrismPluginAbiScratchOutput)</DefaultItemExcludes>
+
+    <RootNamespace>NativeModuleExample</RootNamespace>
+    <AssemblyName>NativeModuleExample</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Core\Core.csproj" />
+    <ProjectReference Include="..\..\src\Logger\Logger.csproj" />
+    <ProjectReference Include="..\..\src\SDK\SDK.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\..\src\SDK.Generator\SDK.Generator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Import Project="..\..\src\SDK\buildTransitive\Prism.SDK.targets" Condition="Exists('..\..\src\SDK\buildTransitive\Prism.SDK.targets')" />
+
+  <Target Name="CopyNativeModuleToPrismServerMods"
+          AfterTargets="Publish"
+          Condition="'$(PrismServerModsPath)' != ''">
+    <PropertyGroup>
+      <PrismNativeModuleCandidate>$(OutputPath)native\$(TargetFileName)</PrismNativeModuleCandidate>
+      <PrismNativeModuleCandidate Condition="!Exists('$(PrismNativeModuleCandidate)')">$(PublishDir)$(TargetFileName)</PrismNativeModuleCandidate>
+    </PropertyGroup>
+    <MakeDir Directories="$(PrismServerModsPath)" />
+    <Copy SourceFiles="$(PrismNativeModuleCandidate)"
+          DestinationFolder="$(PrismServerModsPath)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(PrismNativeModuleCandidate)')" />
+  </Target>
+
+</Project>

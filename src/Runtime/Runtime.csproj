@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <RootNamespace>Prism.Runtime</RootNamespace>
+    <AssemblyName>Prism.Runtime</AssemblyName>
+
+    <PrismNativeAbiOutput>$(MSBuildProjectDirectory)\Interop\PrismNativeAbi.g.cs</PrismNativeAbiOutput>
+    <PrismNativeAbiGenerator>$(MSBuildProjectDirectory)\..\SDK.Generator\bin\$(Configuration)\net10.0\Prism.SDK.Generator.dll</PrismNativeAbiGenerator>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Interop\PrismNativeAbi.g.cs</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <ProjectReference Include="..\Logger\Logger.csproj" />
+    <ProjectReference Include="..\SDK.Generator\SDK.Generator.csproj"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;PublishAot;NativeLib;SelfContained" />
+    <Compile Include="$(PrismNativeAbiOutput)" />
+  </ItemGroup>
+
+  <Target Name="GeneratePrismNativeAbi"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="ResolveReferences">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\Interop" />
+    <Exec Command='dotnet &quot;$(PrismNativeAbiGenerator)&quot; --output &quot;$(PrismNativeAbiOutput)&quot; @(ReferencePath-&gt;&apos;--reference &quot;%(FullPath)&quot;&apos;, &apos; &apos;)' />
+    <ItemGroup>
+      <FileWrites Include="$(PrismNativeAbiOutput)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CleanPrismNativeAbi" AfterTargets="Clean">
+    <Delete Files="$(PrismNativeAbiOutput)" />
+  </Target>
+
+</Project>

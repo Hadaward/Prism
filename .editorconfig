@@ -1,0 +1,51 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+tab_width = 4
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+
+# ── Braces: Allman (open brace on its own line) for every block ──
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_within_query_expression_clauses = true
+
+# ── Always use braces, even for single statements ──
+csharp_prefer_braces = true:suggestion
+dotnet_diagnostic.IDE0011.severity = suggestion
+
+# ── Naming ──
+# Private fields: _camelCase
+dotnet_naming_rule.private_fields_underscore.severity = suggestion
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel_case
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+
+# Constants: PascalCase (more specific than the private-field rule)
+dotnet_naming_rule.constants_pascal.severity = suggestion
+dotnet_naming_rule.constants_pascal.symbols = constants
+dotnet_naming_rule.constants_pascal.style = pascal_case
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+
+# Everything else: PascalCase
+dotnet_naming_rule.members_pascal.severity = suggestion
+dotnet_naming_rule.members_pascal.symbols = type_and_members
+dotnet_naming_rule.members_pascal.style = pascal_case
+dotnet_naming_symbols.type_and_members.applicable_kinds = namespace,class,struct,interface,enum,delegate,property,method,event
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+# Vendored, generated client code is excluded from these style fixes.
+[src/Protocol/**.cs]
+generated_code = true
+

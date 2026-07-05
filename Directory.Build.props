@@ -1,0 +1,34 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+
+    <Company>Prism</Company>
+    <Product>Prism</Product>
+
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+
+    <NativeRid Condition="'$(NativeRid)' == ''">$(RuntimeIdentifier)</NativeRid>
+    <NativeRid Condition="'$(NativeRid)' == '' and '$(OS)' == 'Windows_NT'">win-x64</NativeRid>
+    <NativeRid Condition="'$(NativeRid)' == '' and $([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::OSX)))">osx-arm64</NativeRid>
+    <NativeRid Condition="'$(NativeRid)' == ''">linux-x64</NativeRid>
+
+    <NativeLibsDir Condition="'$(NativeLibsDir)' == ''">$(MSBuildThisFileDirectory)native/$(NativeRid)</NativeLibsDir>
+
+    <NativeLibPrefix Condition="!$(NativeRid.StartsWith('win'))">lib</NativeLibPrefix>
+    <NativeLibExtension Condition="$(NativeRid.StartsWith('win'))">.dll</NativeLibExtension>
+    <NativeLibExtension Condition="$(NativeRid.StartsWith('osx'))">.dylib</NativeLibExtension>
+    <NativeLibExtension Condition="'$(NativeLibExtension)' == ''">.so</NativeLibExtension>
+  </PropertyGroup>
+</Project>

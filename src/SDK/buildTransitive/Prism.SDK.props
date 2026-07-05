@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup Condition="'$(PrismGeneratePluginAbi)' == 'true'">
+    <PrismPluginAbiOutput Condition="'$(PrismPluginAbiOutput)' == ''">$(MSBuildProjectDirectory)\Generated\Interop\PrismPluginAbi.g.cs</PrismPluginAbiOutput>
+    <PrismPluginAbiScratchOutput Condition="'$(PrismPluginAbiScratchOutput)' == ''">$(IntermediateOutputPath)PrismRuntimeAbiScratch.g.cs</PrismPluginAbiScratchOutput>
+    <DefaultItemExcludes>$(DefaultItemExcludes);$(PrismPluginAbiOutput)</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

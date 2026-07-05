@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <RootNamespace>Prism.SDK</RootNamespace>
+    <AssemblyName>Prism.SDK</AssemblyName>
+
+    <!-- This project is runtime-facing metadata, so it can participate in AOT builds. -->
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <None Include="buildTransitive\Prism.SDK.props" Pack="true" PackagePath="buildTransitive\Prism.SDK.props" />
+    <None Include="buildTransitive\Prism.SDK.targets" Pack="true" PackagePath="buildTransitive\Prism.SDK.targets" />
+  </ItemGroup>
+
+</Project>

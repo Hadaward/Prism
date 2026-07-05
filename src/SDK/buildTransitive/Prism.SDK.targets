@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup Condition="'$(PrismGeneratePluginAbi)' == 'true' and '$(PrismSdkGeneratorPath)' == ''">
+    <!-- Source-tree default. NuGet packaging can override this to point at tools/Prism.SDK.Generator.dll. -->
+    <PrismSdkGeneratorPath>$(MSBuildThisFileDirectory)..\..\..\SDK.Generator\bin\$(Configuration)\net10.0\Prism.SDK.Generator.dll</PrismSdkGeneratorPath>
+  </PropertyGroup>
+
+  <Target Name="GeneratePrismPluginAbi"
+          Condition="'$(PrismGeneratePluginAbi)' == 'true'"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="ResolveReferences">
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(PrismPluginAbiOutput)'))" />
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(PrismPluginAbiScratchOutput)'))" />
+    <Exec Command='dotnet &quot;$(PrismSdkGeneratorPath)&quot; --output &quot;$(PrismPluginAbiScratchOutput)&quot; --plugin-output &quot;$(PrismPluginAbiOutput)&quot; @(ReferencePath-&gt;&apos;--reference &quot;%(FullPath)&quot;&apos;, &apos; &apos;) @(Compile-&gt;&apos;--source &quot;%(FullPath)&quot;&apos;, &apos; &apos;)' />
+    <ItemGroup>
+      <Compile Include="$(PrismPluginAbiOutput)" />
+      <FileWrites Include="$(PrismPluginAbiOutput);$(PrismPluginAbiScratchOutput)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CleanPrismPluginAbi" Condition="'$(PrismGeneratePluginAbi)' == 'true'" AfterTargets="Clean">
+    <Delete Files="$(PrismPluginAbiOutput);$(PrismPluginAbiScratchOutput)" />
+  </Target>
+</Project>
